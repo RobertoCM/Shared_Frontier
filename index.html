@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Frontier</title>
+<meta name="claude:search" content="Landing page for Shared Frontier, an open project on ethical, efficient and responsible use of AI in research. It argues for coordination instead of racing, impact-based credit instead of paper counts, and invites researchers to join. Includes principles, working proposals, a small interactive illustration of duplicated effort, a roadmap, draft governance, a reading list on research assessment reform and a join section. Editorial layout with a serif display face and a green-grey palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout idea: wide editorial column, hero is a diagram of a race vs a commons */
+  --bg:#f1f3ef; --surface:#e7ebe5; --ink:#152019; --muted:#56635b; --line:#c9d1c8; --accent:#0e6b57; --accent-ink:#ffffff; --warn:#b4531f;
+  --display:'Instrument Serif',Georgia,serif; --body:'Hanken Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101712;--surface:#18211b;--ink:#e8eee9;--muted:#98a79d;--line:#2c3a31;--accent:#4fc2a2;--accent-ink:#0b1410;--warn:#e08a55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101712;--surface:#18211b;--ink:#e8eee9;--muted:#98a79d;--line:#2c3a31;--accent:#4fc2a2;--accent-ink:#0b1410;--warn:#e08a55;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,4.5vw,3.1rem)}
+h3{font-size:1.5rem}
+p{margin:0}
+.lab{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.btn{display:inline-block;padding:12px 20px;border-radius:2px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;flex-wrap:wrap}
+nav .logo{font-family:var(--display);font-size:1.5rem;text-decoration:none}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-size:.92rem;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.hero{padding:40px 0 64px}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem);max-width:12ch;letter-spacing:-.01em}
+.hero h1 em{color:var(--accent)}
+.hero .lede{max-width:56ch;font-size:1.2rem;color:var(--muted);margin:24px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.pane{background:var(--surface);padding:16px 16px 20px;border-radius:2px;min-width:0}
+.pane svg{width:100%;height:auto;display:block}
+.pane .lab{display:block;margin-bottom:8px}
+.pane p{font-size:.95rem;color:var(--muted);margin-top:10px}
+.race line{stroke:var(--warn);stroke-width:1.4;opacity:.75}
+.race circle.t{fill:var(--warn)}
+.commons line{stroke:var(--accent);stroke-width:1.4;opacity:.8}
+.commons circle.t{fill:var(--accent)}
+.src{fill:var(--ink)}
+@media (max-width:700px){.split{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top">Shared Frontier</a>
+    <ul>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#principles">Principles</a></li>
+      <li><a href="#proposals">Proposals</a></li>
+      <li><a href="#illustration">Illustration</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#governance">Governance</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#join">Join</a></li>
+    </ul>
+  </nav>
+  <header class="hero" id="top">
+    <p class="lab" style="margin-bottom:20px">An open project · Draft v0.1 · December 2026</p>
+    <h1>Research with AI should be a <em>commons</em>, not a race.</h1>
+    <p class="lede">Every lab has the same models. Many of them now chase the same open problems at the same time, each hoping to finish first. We want to build the norms, tools and credit systems for AI-assisted research that spend effort once and measure success by what changes for people.</p>
+    <div class="cta"><a class="btn main" href="#join">Join the project</a><a class="btn" href="#principles">Read the principles</a></div>
+    <div class="split" aria-label="Two ways of working on the same open problems">
+      <div class="pane race">
+        <span class="lab">Today: a race</span>
+        <svg viewBox="0 0 400 220" role="img" aria-label="Six teams all send effort to the same single target">
+          <g>
+            <circle class="src" cx="20" cy="30" r="5"/><circle class="src" cx="20" cy="65" r="5"/><circle class="src" cx="20" cy="100" r="5"/><circle class="src" cx="20" cy="135" r="5"/><circle class="src" cx="20" cy="170" r="5"/><circle class="src" cx="20" cy="205" r="5"/>
+            <line x1="20" y1="30" x2="370" y2="110"/><line x1="20" y1="65" x2="370" y2="110"/><line x1="20" y1="100" x2="370" y2="110"/><line x1="20" y1="135" x2="370" y2="110"/><line x1="20" y1="170" x2="370" y2="110"/><line x1="20" y1="205" x2="370" y2="110"/>
+            <circle class="t" cx="370" cy="110" r="9"/>
+          </g>
+        </svg>
+        <p>Six teams, one target, one approach. Five of the six attempts are thrown away.</p>
+      </div>
+      <div class="pane commons">
+        <span class="lab">Proposed: a commons</span>
+        <svg viewBox="0 0 400 220" role="img" aria-label="Six teams each send effort to a different target">
+          <g>
+            <circle class="src" cx="20" cy="30" r="5"/><circle class="src" cx="20" cy="65" r="5"/><circle class="src" cx="20" cy="100" r="5"/><circle class="src" cx="20" cy="135" r="5"/><circle class="src" cx="20" cy="170" r="5"/><circle class="src" cx="20" cy="205" r="5"/>
+            <line x1="20" y1="30" x2="370" y2="20"/><line x1="20" y1="65" x2="370" y2="62"/><line x1="20" y1="100" x2="370" y2="104"/><line x1="20" y1="135" x2="370" y2="146"/><line x1="20" y1="170" x2="370" y2="188"/><line x1="20" y1="205" x2="370" y2="210"/>
+            <circle class="t" cx="370" cy="20" r="6"/><circle class="t" cx="370" cy="62" r="6"/><circle class="t" cx="370" cy="104" r="6"/><circle class="t" cx="370" cy="146" r="6"/><circle class="t" cx="370" cy="188" r="6"/><circle class="t" cx="370" cy="210" r="6"/>
+          </g>
+        </svg>
+        <p>Same six teams, six distinct approaches, results shared as they arrive.</p>
+      </div>
+    </div>
+  </header>
+</div>
+
+<style>
+.cols{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.cols .lede{color:var(--muted);margin-top:16px;max-width:42ch}
+.probs{display:grid;gap:0}
+.prob{padding:22px 0;border-bottom:1px solid var(--line)}
+.prob:first-child{padding-top:0}
+.prob:last-child{border-bottom:0}
+.prob h3{margin-bottom:6px}
+.prob p{color:var(--muted);max-width:60ch}
+@media (max-width:800px){.cols{grid-template-columns:1fr;gap:28px}}
+</style>
+<section id="problem">
+  <div class="wrap cols">
+    <div>
+      <p class="lab" style="margin-bottom:12px">01 · The problem</p>
+      <h2>Three habits we think are holding research back.</h2>
+      <p class="lede">None of them are new. AI tools make each one cheaper to indulge and more costly in aggregate.</p>
+    </div>
+    <div class="probs">
+      <div class="prob"><h3>Speed over substance</h3><p>When the reward goes to whoever announces first, the incentive is to generate results as fast as possible and claim them. Verification, reproducibility and care for consequences come second.</p></div>
+      <div class="prob"><h3>Duplicated compute and attention</h3><p>Several well-funded groups running the same models on the same open problem, for example a frontier mathematics benchmark, spend the same energy and researcher time many times over, and only one of them is credited.</p></div>
+      <div class="prob"><h3>Merit measured by paper count</h3><p>Counting publications and citations rewards volume and priority. It says little about whether anyone's life, health, safety or understanding improved. With AI producing text cheaply, the count is easier than ever to inflate.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.pr{padding:24px 24px 28px 0;border-bottom:1px solid var(--line)}
+.pr .n{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.pr h3{margin:8px 0 8px}
+.pr p{color:var(--muted);font-size:.98rem}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.pgrid{grid-template-columns:1fr}.pr{padding-right:0}}
+</style>
+<section id="principles">
+  <div class="wrap">
+    <p class="lab" style="margin-bottom:12px">02 · Principles</p>
+    <h2>What we commit to.</h2>
+    <div class="pgrid">
+      <div class="pr"><span class="n">P1</span><h3>Impact before priority</h3><p>Ask who benefits and by how much before asking who was first. Credit follows contribution to outcomes.</p></div>
+      <div class="pr"><span class="n">P2</span><h3>Spend effort once</h3><p>Declare intent on open problems so others can join, split approaches or work elsewhere instead of repeating the same run.</p></div>
+      <div class="pr"><span class="n">P3</span><h3>Disclose AI involvement</h3><p>Say which models did what, with what prompts and checks. A human remains accountable for every claim.</p></div>
+      <div class="pr"><span class="n">P4</span><h3>Verify before announcing</h3><p>Independent checks, negative results and failed attempts are part of the record, not footnotes.</p></div>
+      <div class="pr"><span class="n">P5</span><h3>Count the true cost</h3><p>Report compute, energy and researcher time alongside results, so efficiency becomes something we can compare.</p></div>
+      <div class="pr"><span class="n">P6</span><h3>Open by default</h3><p>Methods, data, code and credit rules are public and editable by the people they affect. This project follows its own rules.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.props{margin-top:40px;display:grid;gap:16px}
+.prop{display:grid;grid-template-columns:200px 1fr;gap:24px;background:var(--surface);padding:24px;border-radius:2px}
+.prop h3{font-size:1.4rem}
+.prop .tag{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);padding:2px 8px;color:var(--muted)}
+.prop p{color:var(--muted);max-width:64ch}
+.prop p+p{margin-top:8px}
+@media (max-width:700px){.prop{grid-template-columns:1fr;gap:8px}}
+</style>
+<section id="proposals">
+  <div class="wrap">
+    <p class="lab" style="margin-bottom:12px">03 · Working proposals</p>
+    <h2>Ideas to test, break and improve.</h2>
+    <div class="props">
+      <div class="prop"><div><h3>Open problem registry</h3><span class="tag">Concept</span></div><div><p>A public list of open problems where a group can mark "working on this", state the approach, and see who else is. Not a lock: a way to see overlap early and choose to diversify or collaborate.</p></div></div>
+      <div class="prop"><div><h3>Shared compute pledges</h3><span class="tag">Concept</span></div><div><p>Labs and institutions pledge a share of AI compute to problems chosen by a transparent, community-weighted process, with results released under agreed terms.</p></div></div>
+      <div class="prop"><div><h3>Impact-based credit</h3><span class="tag">Needs research</span></div><div><p>A credit record that follows contributions, including verification, data curation, negative results and replication, and links them to documented outcomes. We need to learn how to measure impact without creating a new metric to game.</p></div></div>
+      <div class="prop"><div><h3>AI-use disclosure standard</h3><span class="tag">Draft first</span></div><div><p>A short, machine-readable statement attached to any result: models used, role of each, human checks performed, compute spent. Easy enough that people will actually fill it in.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ill{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.ill .lede{color:var(--muted);margin-top:16px;max-width:42ch}
+.panel{background:var(--surface);padding:24px;border-radius:2px;min-width:0}
+.ctl{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ctl label{font-weight:600}
+.ctl input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+.ctl output{font-family:var(--mono);min-width:2ch;text-align:right}
+.modes{display:flex;gap:8px;margin:18px 0}
+.modes button{font:inherit;font-weight:600;padding:8px 14px;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:2px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:8px;min-height:92px;align-content:flex-start;margin:6px 0 16px}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.7rem;transition:background .2s,opacity .2s}
+.dot.keep{background:var(--accent);color:var(--accent-ink)}
+.dot.dup{background:transparent;border:1.5px dashed var(--warn);color:var(--warn)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:16px}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1}
+.stats span{font-size:.88rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+@media (max-width:800px){.ill{grid-template-columns:1fr;gap:28px}}
+</style>
+<section id="illustration">
+  <div class="wrap ill">
+    <div>
+      <p class="lab" style="margin-bottom:12px">04 · A simple illustration</p>
+      <h2>How much effort does a race throw away?</h2>
+      <p class="lede">Pick how many teams attack one open problem. Then compare everyone repeating one approach with teams coordinating on different ones.</p>
+    </div>
+    <div class="panel">
+      <div class="ctl"><label for="teams">Teams on the problem</label><input id="teams" type="range" min="1" max="20" value="6"><output id="teams-out" for="teams">6</output></div>
+      <div class="modes" role="group" aria-label="Working mode">
+        <button type="button" id="m-race" aria-pressed="true">Race</button>
+        <button type="button" id="m-com" aria-pressed="false">Commons</button>
+      </div>
+      <div class="dots" id="dots" aria-live="polite"></div>
+      <div class="stats">
+        <div><b id="s-dist">1</b><span>distinct approaches explored</span></div>
+        <div><b id="s-dup">0%</b><span>of attempts that repeat another</span></div>
+      </div>
+      <p class="note">A deliberately simplified model: it assumes every team would otherwise pick the same approach, and that a coordinated team always finds a new one. Real problems sit somewhere between. Better models are an open task for this project.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.road{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.ph{padding:20px 20px 0 0;position:relative}
+.ph .when{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+.ph h3{margin:6px 0 8px;font-size:1.35rem}
+.ph ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem}
+.ph li+li{margin-top:4px}
+@media (max-width:900px){.road{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media (max-width:560px){.road{grid-template-columns:1fr}}
+.qs{margin-top:56px;display:grid;grid-template-columns:5fr 7fr;gap:48px}
+.qs ul{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.qs li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.qs li:first-child{padding-top:0}
+@media (max-width:800px){.qs{grid-template-columns:1fr;gap:20px}}
+</style>
+<section id="roadmap">
+  <div class="wrap">
+    <p class="lab" style="margin-bottom:12px">05 · Roadmap</p>
+    <h2>From a manifesto to working tools.</h2>
+    <div class="road">
+      <div class="ph"><span class="when">Phase 1 · first months</span><h3>Gather</h3><ul><li>Open the discussion and collect founding members</li><li>Publish this draft for public comment</li><li>Agree governance and decision rules</li></ul></div>
+      <div class="ph"><span class="when">Phase 2</span><h3>Define</h3><ul><li>Write the AI-use disclosure standard</li><li>Specify the open problem registry</li><li>Review work on credit and impact metrics</li></ul></div>
+      <div class="ph"><span class="when">Phase 3</span><h3>Pilot</h3><ul><li>Run the registry on one field with volunteer groups</li><li>Try shared compute on a small set of problems</li><li>Record what goes wrong</li></ul></div>
+      <div class="ph"><span class="when">Phase 4</span><h3>Open outward</h3><ul><li>Publish findings and tools</li><li>Talk to funders, journals and institutions about credit</li><li>Expand to more fields</li></ul></div>
+    </div>
+    <div class="qs">
+      <div><h3>Questions we do not have answers to yet</h3></div>
+      <ul>
+        <li>How do we reward early, risky work without recreating the race for priority?</li>
+        <li>How do we measure impact fairly across basic and applied research, and across fields with very different time scales?</li>
+        <li>How do we keep a registry from becoming a way to block competitors or squat on problems?</li>
+        <li>What would make funders and institutions actually change how they assess researchers?</li>
+        <li>Where is competition healthy, and where does it only waste effort?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.gov{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.gv{background:var(--surface);padding:24px;border-radius:2px}
+.gv h3{font-size:1.35rem;margin-bottom:6px}
+.gv p{color:var(--muted);font-size:.98rem}
+.draftnote{margin-top:20px;color:var(--muted);font-size:.92rem;max-width:68ch}
+@media (max-width:700px){.gov{grid-template-columns:1fr}}
+.reads{margin:40px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.reads li{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.reads a{font-family:var(--display);font-size:1.4rem;line-height:1.15;text-decoration-color:var(--accent);text-underline-offset:4px}
+.reads a:hover{color:var(--accent)}
+.reads p{color:var(--muted);font-size:.98rem;max-width:62ch}
+@media (max-width:700px){.reads li{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="governance">
+  <div class="wrap">
+    <p class="lab" style="margin-bottom:12px">06 · Governance</p>
+    <h2>How decisions would be made.</h2>
+    <div class="gov">
+      <div class="gv"><h3>No single owner</h3><p>The project should not belong to one lab, company or person. Stewardship rotates, and anyone can fork the work if the community disagrees with its direction.</p></div>
+      <div class="gv"><h3>Decisions in public</h3><p>Changes to principles, standards and credit rules are proposed openly, discussed for a fixed period, and recorded with the objections raised and how they were answered.</p></div>
+      <div class="gv"><h3>Declared interests</h3><p>Members state their employers, funders and stakes in tools or benchmarks the project discusses. This matters most for people who build or sell AI systems.</p></div>
+      <div class="gv"><h3>Working groups</h3><p>Small groups own one question each, such as disclosure, credit or the registry, and report back openly. Anyone can start one.</p></div>
+      <div class="gv"><h3>Practise what we propose</h3><p>This project discloses its own use of AI, publishes its own cost and keeps its own credit record, using the same standards it asks of others.</p></div>
+      <div class="gv"><h3>Conduct</h3><p>Critical debate is expected. Personal attacks and misrepresentation of others' work are not. A short code of conduct will be agreed in Phase 1.</p></div>
+    </div>
+    <p class="draftnote">All of this is a starting draft for the founding group to change. Governance is the first thing we expect to get wrong.</p>
+  </div>
+</section>
+
+<section id="reading">
+  <div class="wrap">
+    <p class="lab" style="margin-bottom:12px">07 · Reading</p>
+    <h2>Work we are building on.</h2>
+    <ul class="reads">
+      <li><a href="https://sfdora.org" target="_blank" rel="noopener">DORA</a><p>The San Francisco Declaration on Research Assessment. Recommends against using journal-based metrics to judge the quality of individual research or researchers.</p></li>
+      <li><a href="https://coara.eu" target="_blank" rel="noopener">CoARA</a><p>The Coalition for Advancing Research Assessment, an international group of organisations working to reform how research and researchers are assessed.</p></li>
+      <li><a href="https://www.leidenmanifesto.org" target="_blank" rel="noopener">The Leiden Manifesto</a><p>Ten principles for the responsible use of research metrics, published in 2015.</p></li>
+    </ul>
+    <p class="draftnote">A starting list only. We want to add work on research incentives, open science, the energy cost of AI, and AI in scientific practice. Suggestions are welcome from the join section.</p>
+  </div>
+</section>
+
+<style>
+.join{background:var(--ink);color:var(--bg);border-top:0}
+.join .lab{color:inherit;opacity:.7}
+.join .jg{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.join p.big{font-size:1.15rem;max-width:50ch;margin-top:16px;opacity:.9}
+.roles{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.roles li{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.roles li:first-child{padding-top:0}
+.roles b{font-weight:600}
+.join .slot{margin-top:28px;display:grid;gap:8px;font-family:var(--mono);font-size:.85rem}
+.join .slot span{border:1px dashed color-mix(in srgb,var(--bg) 45%,transparent);padding:10px 12px;border-radius:2px}
+footer{padding:28px 0 40px;font-size:.88rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:800px){.join .jg{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="join" id="join">
+  <div class="wrap jg">
+    <div>
+      <p class="lab" style="margin-bottom:12px">08 · Join</p>
+      <h2>This only works if it is built by many people.</h2>
+      <p class="big">We want researchers, engineers, funders, ethicists, journal editors and early-career scientists who feel the pressure of the current system. Disagreement is welcome. The point is to design this in the open.</p>
+      <div class="slot">
+        <span>Contact: [add project email]</span>
+        <span>Discussion and code: <a href="https://github.com/RobertoCM/Shared_Frontier" target="_blank" rel="noopener">github.com/RobertoCM/Shared_Frontier</a></span>
+      </div>
+    </div>
+    <ul class="roles">
+      <li><b>Researchers.</b> Tell us where racing and duplication hurt your field, and test the proposals.</li>
+      <li><b>Engineers.</b> Help build the registry, disclosure format and credit records.</li>
+      <li><b>Social scientists and ethicists.</b> Study incentives, impact measures and unintended effects.</li>
+      <li><b>Funders and institutions.</b> Pilot new ways to assess and support work.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Shared Frontier · working name, draft v0.1</span>
+    <span>Content to be released under an open license once chosen.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var teams=document.getElementById('teams'),out=document.getElementById('teams-out'),dots=document.getElementById('dots');
+  var sd=document.getElementById('s-dist'),sp=document.getElementById('s-dup');
+  var bRace=document.getElementById('m-race'),bCom=document.getElementById('m-com');
+  var mode='race';
+  function render(){
+    var n=parseInt(teams.value,10);out.textContent=n;
+    dots.innerHTML='';
+    for(var i=0;i<n;i++){
+      var d=document.createElement('div');
+      var keep=(mode==='commons')||i===0;
+      d.className='dot '+(keep?'keep':'dup');
+      d.textContent=keep?String(i+1):'×';
+      d.title=keep?'Distinct approach':'Repeats an approach already taken';
+      dots.appendChild(d);
+    }
+    var distinct=mode==='commons'?n:1;
+    sd.textContent=distinct;
+    sp.textContent=Math.round((n-distinct)/n*100)+'%';
+  }
+  function setMode(m){mode=m;bRace.setAttribute('aria-pressed',m==='race');bCom.setAttribute('aria-pressed',m==='commons');render();}
+  teams.addEventListener('input',render);
+  bRace.addEventListener('click',function(){setMode('race')});
+  bCom.addEventListener('click',function(){setMode('commons')});
+  render();
+})();
+</script>
+</body>
+</html>
