@@ -37,6 +37,10 @@ Research groups now use the same AI models, often on the same open problems, eac
 
 Open an issue to propose a change, ask a question or report a problem. Start a discussion for broader ideas. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
+## Contact
+
+sharedfrontierproject@proton.me
+
 ## Website
 
 The site is one static file. To view it on GitHub Pages, open the repository settings, choose Pages, and publish from the main branch root.

@@ -8,4 +8,4 @@ This is a starting draft. The founding group will replace it with an agreed vers
 - Declare relevant interests, such as employers or funders.
 - Assume good faith, and ask before assuming otherwise.
 
-Maintainers may edit or remove contributions that break these rules and may block people who break them repeatedly. To report a problem, open a private channel with a maintainer. Contact details will be added here.
+Maintainers may edit or remove contributions that break these rules and may block people who break them repeatedly. To report a problem privately, write to sharedfrontierproject@proton.me.
