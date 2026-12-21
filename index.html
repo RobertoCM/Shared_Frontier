@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shared Frontier</title>
-<meta name="claude:search" content="Landing page for Shared Frontier, an open project on ethical, efficient and responsible use of AI in research. It argues for coordination instead of racing, impact-based credit instead of paper counts, and invites researchers to join. Includes principles, working proposals, a small interactive illustration of duplicated effort, a roadmap, draft governance, a reading list on research assessment reform and a join section. Editorial layout with a serif display face and a green-grey palette.">
+<meta name="claude:search" content="Landing page for Shared Frontier, an open project on ethical, efficient and responsible use of AI in research. It argues for coordination instead of racing, impact-based credit instead of paper counts, and invites researchers to join. Includes principles, working proposals, a small interactive illustration of duplicated effort, a roadmap, draft governance, a reading list on research assessment reform, a list of people and a join section. Editorial layout with a serif display face and a green-grey palette.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -71,6 +71,7 @@ nav ul a:hover{color:var(--ink)}
       <li><a href="#roadmap">Roadmap</a></li>
       <li><a href="#governance">Governance</a></li>
       <li><a href="#reading">Reading</a></li>
+      <li><a href="#people">People</a></li>
       <li><a href="#join">Join</a></li>
     </ul>
   </nav>
@@ -304,6 +305,31 @@ nav ul a:hover{color:var(--ink)}
 </section>
 
 <style>
+.ppl{margin:40px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.ppl li{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ppl .nm{font-family:var(--display);font-size:1.5rem;line-height:1.15}
+.ppl .nm a{text-decoration-color:var(--accent);text-underline-offset:4px}
+.ppl .nm a:hover{color:var(--accent)}
+.ppl .rl{color:var(--muted);font-size:.98rem}
+.ppl .rl b{display:block;color:var(--ink);font-weight:600}
+@media (max-width:700px){.ppl li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section id="people">
+  <div class="wrap">
+    <p class="lab" style="margin-bottom:12px">08 · People</p>
+    <h2>Who is working on this.</h2>
+    <ul class="ppl">
+      <li><span class="nm"><a href="https://produccioncientifica.uca.es/investigadores/112020/" target="_blank" rel="noopener">Jose Maria
+Abelleira Pereira</a></span><span class="rl"><b>Founding member</b>
+ 
+</span></li>
+      <li><span class="nm">Roberto de la Cruz Moreno</span><span class="rl"><b>Founding member</b></span></li>
+    </ul>
+    <p class="draftnote"></p>
+  </div>
+</section>
+
+<style>
 .join{background:var(--ink);color:var(--bg);border-top:0}
 .join .lab{color:inherit;opacity:.7}
 .join .jg{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
@@ -321,7 +347,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="join" id="join">
   <div class="wrap jg">
     <div>
-      <p class="lab" style="margin-bottom:12px">08 · Join</p>
+      <p class="lab" style="margin-bottom:12px">09 · Join</p>
       <h2>This only works if it is built by many people.</h2>
       <p class="big">We want researchers, engineers, funders, ethicists, journal editors and early-career scientists who feel the pressure of the current system. Disagreement is welcome. The point is to design this in the open.</p>
       <div class="slot">
